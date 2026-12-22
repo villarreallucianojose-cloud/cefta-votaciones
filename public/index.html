@@ -147,14 +147,14 @@
           </div>
         </div>
 
-        <div class="rounded-lg bg-affirmative/20 border-2 border-affirmative px-3 py-2 text-center min-w-[78px] glow-green">
+        <div class="rounded-lg bg-affirmative/20 border-2 border-affirmative px-3 py-2 text-center min-w-[82px] glow-green">
           <div id="presentCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-affirmative leading-none">0</div>
-          <div class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">Votaron</div>
+          <div id="presentLabel" class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">Presentes</div>
         </div>
 
-        <div class="rounded-lg bg-negative/20 border-2 border-negative px-3 py-2 text-center min-w-[78px]">
+        <div class="rounded-lg bg-negative/20 border-2 border-negative px-3 py-2 text-center min-w-[82px]">
           <div id="absentCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-negative leading-none">8</div>
-          <div class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">No Votaron</div>
+          <div id="absentLabel" class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">Ausentes</div>
         </div>
       </div>
     </header>
@@ -544,8 +544,15 @@
       const hasQuorum = present >= QUORUM_MIN;
       const majorityNeeded = present > 0 ? Math.floor(present / 2) + 1 : 0;
 
-      document.getElementById('presentCount').textContent = present;
-      document.getElementById('absentCount').textContent = absent;
+      const isVotingPhase = appState.fase === 'votacion' || appState.fase === 'resultado';
+      const realVoters = seats.filter((s) => s.present && s.vote !== 'none').length;
+      const notVoted = Math.max(0, present - realVoters);
+
+      document.getElementById('presentCount').textContent = isVotingPhase ? realVoters : present;
+      document.getElementById('absentCount').textContent = isVotingPhase ? notVoted : absent;
+      document.getElementById('presentLabel').textContent = isVotingPhase ? 'Votaron' : 'Presentes';
+      document.getElementById('absentLabel').textContent = isVotingPhase ? 'No Votaron' : 'Ausentes';
+
       document.getElementById('affirmativeCount').textContent = affirmative;
       document.getElementById('negativeCount').textContent = negative;
       document.getElementById('abstentionCount').textContent = abstention;
