@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comisión Directiva CEFTA - Sistema en Vivo</title>
+  <title>Sesión de la Comisión Directiva - CEFTA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -13,16 +13,19 @@
       theme: {
         extend: {
           colors: {
-            board: '#0a0a0c',
-            panel: '#12151c',
-            panelBorder: '#222734',
-            bordo: '#6b141f',
-            bordoLight: '#8c1d2b',
-            coral: '#ff6b4a',
+            board: '#070a0b',
+            panel: '#0e1314',
+            panelBorder: '#243130',
+            bordo: '#7a0e19',
+            bordoDark: '#4a060d',
+            oasis: '#0d6355',
+            oasisDark: '#084138',
+            gold: '#d8b25a',
+            ivory: '#f6f2eb',
             affirmative: '#00e676',
             negative: '#ff1744',
             abstention: '#ffc400',
-            absent: '#333740'
+            absent: '#24292b'
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -33,215 +36,240 @@
     };
   </script>
   <style>
-    body { background-color: #0a0a0c; color: #f3f4f6; overflow-x: hidden; }
-    .glow-green { box-shadow: 0 0 18px rgba(0, 230, 118, 0.35); }
-    .glow-red { box-shadow: 0 0 18px rgba(255, 23, 68, 0.35); }
-    .glow-amber { box-shadow: 0 0 18px rgba(255, 196, 0, 0.3); }
-    .board-grid-bg {
-      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 32px 32px;
+    body {
+      background-color: #070a0b;
+      color: #f6f2eb;
+      overflow-x: hidden;
     }
-    .nav-tab.active { background-color: #8c1d2b; color: #ffffff; border-color: #ff6b4a; }
+    .chamber-bg {
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(13, 99, 85, 0.16), transparent 62%),
+        radial-gradient(circle at 50% 0%, rgba(122, 14, 25, 0.24), transparent 52%),
+        linear-gradient(180deg, #090d0e 0%, #060809 100%);
+    }
+    .led-num { font-variant-numeric: tabular-nums; }
+    .glow-green { box-shadow: 0 0 20px rgba(0, 230, 118, 0.32), inset 0 0 10px rgba(0, 230, 118, 0.12); }
+    .glow-red { box-shadow: 0 0 20px rgba(255, 23, 68, 0.32), inset 0 0 10px rgba(255, 23, 68, 0.12); }
+    .glow-amber { box-shadow: 0 0 20px rgba(255, 196, 0, 0.30), inset 0 0 10px rgba(255, 196, 0, 0.12); }
+    .glow-oasis { box-shadow: 0 0 16px rgba(0, 230, 118, 0.16), inset 0 0 10px rgba(13, 99, 85, 0.32); }
+    .nav-tab.active { background-color: #7a0e19; color: #ffffff; border-color: #d8b25a; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Hemiciclo sin encimamientos (Estrado arriba + 6 bancas en arco) */
+    @media (min-width: 960px) {
+      .hemicycle-stage {
+        position: relative;
+        height: 455px;
+      }
+      .desk-1 { position: absolute; top: 16px; left: calc(50% - 246px); width: 234px; z-index: 20; }
+      .desk-2 { position: absolute; top: 16px; left: calc(50% + 12px); width: 234px; z-index: 20; }
+      .desk-3 { position: absolute; top: 138px; left: 2.5%; width: 222px; }
+      .desk-4 { position: absolute; top: 256px; left: 16%; width: 205px; }
+      .desk-5 { position: absolute; top: 344px; left: calc(50% - 224px); width: 208px; }
+      .desk-8 { position: absolute; top: 344px; left: calc(50% + 16px); width: 208px; }
+      .desk-7 { position: absolute; top: 256px; right: 16%; width: 205px; }
+      .desk-6 { position: absolute; top: 138px; right: 4%; width: 205px; }
+    }
+    @media (max-width: 959px) {
+      .hemicycle-stage {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+    @media (max-width: 560px) {
+      .hemicycle-stage {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen board-grid-bg flex flex-col">
+<body class="min-h-screen chamber-bg flex flex-col">
 
-  <nav class="bg-[#0e1015]/95 backdrop-blur border-b border-panelBorder sticky top-0 z-40 px-3 py-2">
+  <!-- Barra de navegación -->
+  <nav class="bg-[#0b0e10]/95 backdrop-blur border-b border-panelBorder sticky top-0 z-40 px-3 py-2">
     <div class="w-full max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full border-2 border-coral/80 bg-bordo flex flex-col items-center justify-center shrink-0">
-          <span class="text-[7px] font-extrabold text-white leading-none">CEFTA</span>
-          <span class="text-[8px] font-black text-coral leading-tight">FTA</span>
-        </div>
-        <div>
-          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white block">Comisión Directiva</span>
-          <span id="syncStatus" role="status" class="text-[10px] font-mono flex items-center gap-1 text-abstention">Conectando…</span>
-        </div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ivory">CEFTA • Recinto Digital</span>
+        <span id="syncStatus" role="status" class="text-[10px] font-mono flex items-center gap-1 text-abstention">Conectando…</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <button type="button" onclick="switchRoute('tablero')" id="tabBtn-tablero" class="nav-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-panelBorder text-gray-300 hover:text-white transition active">Tablero Proyector</button>
-        <button type="button" onclick="switchRoute('votar')" id="tabBtn-votar" class="nav-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-panelBorder text-gray-300 hover:text-white transition">Mi Cuenta / Votar</button>
-        <button type="button" onclick="switchRoute('admin')" id="tabBtn-admin" class="nav-tab hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-bordoLight text-coral hover:text-white transition">Mesa (Presidencia)</button>
+        <button type="button" onclick="switchRoute('tablero')" id="tabBtn-tablero" class="nav-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-panelBorder text-stone-300 hover:text-white transition active">Tablero Recinto</button>
+        <button type="button" onclick="switchRoute('votar')" id="tabBtn-votar" class="nav-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-panelBorder text-stone-300 hover:text-white transition">Mi Banca / Votar</button>
+        <button type="button" onclick="switchRoute('admin')" id="tabBtn-admin" class="nav-tab hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-gold/60 text-gold hover:text-white transition">Mesa (Presidencia)</button>
       </div>
     </div>
   </nav>
 
+  <!-- VISTA TABLERO -->
   <div id="view-tablero" class="view-section w-full max-w-[1600px] mx-auto p-2 sm:p-4 flex flex-col gap-3 flex-grow">
-    <header class="bg-gradient-to-r from-bordo/90 via-[#2a1015] to-panel border border-bordoLight/60 rounded-2xl px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3 shadow-xl">
-      <div class="flex items-center gap-3 w-full lg:w-auto">
-        <div class="w-12 h-12 rounded-full border-2 border-coral/80 bg-bordo flex flex-col items-center justify-center shrink-0">
-          <span class="text-[9px] font-extrabold tracking-widest text-white leading-none">CEFTA</span>
-          <span class="text-[11px] font-black text-coral leading-tight">FTA</span>
+
+    <!-- Header estilo Diputados -->
+    <header class="bg-gradient-to-r from-bordoDark via-bordo to-[#5d0912] border-y-2 border-gold rounded-xl px-4 py-3 shadow-2xl flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="flex flex-col items-center justify-center shrink-0 pr-3 border-r border-gold/35">
+          <svg class="w-8 h-7" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M47 11C35 6 18 12 14 25C10 38 22 49 36 47C47 45 55 37 56 28C51 33 44 35 37 33C29 31 25 24 28 17C31 11 39 9 47 11Z" fill="#ff5a3c"/>
+            <path d="M18 35C24 43 37 45 48 39C39 49 24 51 14 43C11 40 9 36 9 31C11 33 14 34 18 35Z" fill="#b91c1c"/>
+          </svg>
+          <span class="text-[11px] font-black tracking-widest text-ivory -mt-0.5">OASIS</span>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-extrabold tracking-wider text-white uppercase">Sesión de Comisión Directiva</h1>
-          <div class="flex items-center gap-2 mt-1">
-            <span id="boardFasePill" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-gray-800 text-gray-300 border border-gray-600">1. En Espera</span>
-            <p id="boardTopic" class="text-xs sm:text-sm text-gray-200 font-medium truncate">Cargando moción…</p>
+          <h1 class="text-base sm:text-xl font-black uppercase tracking-wide text-ivory leading-tight">Sesión de la Comisión Directiva</h1>
+          <p id="boardTopic" class="text-xs font-semibold uppercase tracking-wide text-amber-100/90 truncate">Aprobación del Orden del Día y Resoluciones Ordinarias</p>
+          <div class="flex flex-wrap items-center gap-2 mt-1 text-[10px] font-mono uppercase text-gold/95">
+            <span id="boardFasePill" class="px-2 py-0.5 rounded bg-black/35 border border-gold/30">1. En Espera</span>
+            <span id="majorityReq">Mayoría req.: -</span>
+            <span>•</span>
+            <span id="quorumInline">Quórum: 0/5</span>
           </div>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="bg-black/50 border border-panelBorder rounded-xl px-3 py-1.5 text-center min-w-[92px]">
-          <span class="block text-[9px] uppercase text-gray-400 font-semibold">Hora</span>
-          <span id="liveClock" class="font-mono text-lg font-bold text-white">--:--:--</span>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 xl:flex items-center gap-2 shrink-0">
+        <div id="resultBox" class="col-span-2 sm:col-span-4 xl:col-span-1 px-3.5 py-2 rounded-lg bg-black/50 border border-gold/45 text-center min-w-[164px]">
+          <div id="resultText" class="font-mono led-num text-lg sm:text-xl font-black text-stone-200 leading-none">EN ESPERA</div>
+          <div id="resultSubtext" class="text-[10px] font-mono text-amber-100/80 mt-1">0/5 para quórum</div>
+        </div>
+
+        <div class="col-span-2 sm:col-span-2 flex items-center justify-around gap-3 bg-black/55 border border-white/15 rounded-lg px-3 py-2">
+          <div class="text-center min-w-[52px]">
+            <div id="affirmativeCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-affirmative leading-none">0</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-affirmative/90 mt-1">Afirmativos</div>
+          </div>
+          <div class="text-center min-w-[52px]">
+            <div id="negativeCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-negative leading-none">0</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-negative/90 mt-1">Negativos</div>
+          </div>
+          <div class="text-center min-w-[58px]">
+            <div id="abstentionCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-abstention leading-none">0</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-abstention/90 mt-1">Abstención</div>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-affirmative/20 border-2 border-affirmative px-3 py-2 text-center min-w-[78px] glow-green">
+          <div id="presentCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-affirmative leading-none">0</div>
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">Votaron</div>
+        </div>
+
+        <div class="rounded-lg bg-negative/20 border-2 border-negative px-3 py-2 text-center min-w-[78px]">
+          <div id="absentCount" class="font-mono led-num text-2xl sm:text-3xl font-black text-negative leading-none">8</div>
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-ivory mt-1">No Votaron</div>
         </div>
       </div>
     </header>
 
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-      <div class="lg:col-span-4 bg-panel border border-panelBorder rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] uppercase tracking-widest font-bold text-gray-400">Quórum Directivo (Mín. 5 de 8)</span>
-          <span class="text-[10px] font-mono text-coral bg-black/40 px-2 py-0.5 rounded">Art. 12</span>
-        </div>
-        <div id="quorumBadge" class="rounded-xl border-2 border-negative/80 bg-negative/10 py-2.5 text-center glow-red">
-          <span id="quorumText" class="font-mono text-2xl font-extrabold tracking-widest text-negative">SIN QUÓRUM</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-black/60 border border-panelBorder rounded-xl p-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-gray-300">Presentes</span>
-            <span id="presentCount" class="font-mono text-2xl font-extrabold text-white">0</span>
-          </div>
-          <div class="bg-black/60 border border-panelBorder rounded-xl p-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-gray-400">Ausentes</span>
-            <span id="absentCount" class="font-mono text-2xl font-extrabold text-gray-500">8</span>
-          </div>
-        </div>
-      </div>
+    <!-- Hemiciclo Central -->
+    <main class="bg-panel/95 border border-panelBorder rounded-2xl p-3 sm:p-5 shadow-2xl flex-grow flex flex-col justify-between relative overflow-hidden">
+      <svg class="hidden lg:block absolute inset-x-0 top-10 w-full h-[420px] pointer-events-none opacity-35" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 140 410 A 460 285 0 0 1 1060 410" stroke="#3b524e" stroke-width="2" />
+        <path d="M 260 410 A 340 205 0 0 1 940 410" stroke="#7a0e19" stroke-width="2" stroke-dasharray="6 6" />
+        <path d="M 380 410 A 220 125 0 0 1 820 410" stroke="#d8b25a" stroke-width="1.5" stroke-opacity="0.45" />
+      </svg>
 
-      <div class="lg:col-span-5 bg-panel border border-panelBorder rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] uppercase tracking-widest font-bold text-gray-400">Cómputo de Votos</span>
-          <span class="text-[11px] font-mono text-gray-300">Mayoría req.: <strong id="majorityReq" class="text-white">-</strong></span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 flex-grow">
-          <div class="bg-black/70 border border-affirmative/40 rounded-xl p-2 flex flex-col items-center justify-center">
-            <span class="text-[11px] font-extrabold uppercase text-affirmative">Afirmativo</span>
-            <span id="affirmativeCount" class="font-mono text-4xl font-extrabold text-affirmative mt-1">0</span>
-          </div>
-          <div class="bg-black/70 border border-negative/40 rounded-xl p-2 flex flex-col items-center justify-center">
-            <span class="text-[11px] font-extrabold uppercase text-negative">Negativo</span>
-            <span id="negativeCount" class="font-mono text-4xl font-extrabold text-negative mt-1">0</span>
-          </div>
-          <div class="bg-black/70 border border-abstention/40 rounded-xl p-2 flex flex-col items-center justify-center">
-            <span class="text-[11px] font-extrabold uppercase text-abstention">Abstención</span>
-            <span id="abstentionCount" class="font-mono text-4xl font-extrabold text-abstention mt-1">0</span>
-          </div>
-        </div>
-      </div>
+      <div id="seatsGrid" class="hemicycle-stage z-10"></div>
 
-      <div class="lg:col-span-3 bg-panel border border-panelBorder rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] uppercase tracking-widest font-bold text-gray-400">Estado / Dictamen</span>
-          <span id="votesCastLabel" class="text-[11px] font-mono text-gray-400">0 emitidos (0 presentes)</span>
+      <footer class="mt-4 bg-gradient-to-r from-oasisDark via-oasis to-oasisDark border-t-2 border-gold rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-affirmative inline-block"></span>
+          <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-ivory">Sesión de la Comisión Directiva</span>
+          <span id="quorumBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/35 text-negative border border-negative/60">SIN QUÓRUM</span>
         </div>
-        <div id="resultBox" class="flex-grow rounded-xl border-2 border-gray-600/60 bg-black/60 flex flex-col items-center justify-center p-3 text-center">
-          <span id="resultText" class="font-mono text-2xl font-extrabold tracking-widest text-gray-400">EN ESPERA</span>
-          <span id="resultSubtext" class="text-[11px] text-gray-400 mt-1">Acreditación: 0/5 para quórum</span>
+        <div class="flex items-center gap-3 text-xs font-mono text-ivory">
+          <span id="votesCastLabel">0 emitidos (0 pres.)</span>
+          <span class="px-2.5 py-0.5 rounded bg-black/35 border border-gold/40 font-black" id="liveClock">--:--:--</span>
         </div>
-      </div>
-    </section>
-
-    <main class="bg-panel border border-panelBorder rounded-2xl p-3 sm:p-4 flex flex-col shadow-lg flex-grow">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">Bancas de Comisión Directiva (1 a 8)</h2>
-          <p class="text-[11px] text-gray-400">Padrón exclusivo: 8 miembros directivos con voto y desempate de Presidencia</p>
-        </div>
-        <span class="text-xs font-mono font-bold bg-bordo/60 text-white px-2.5 py-1 rounded border border-coral/40">8 Votos Oficiales</span>
-      </div>
-      <div id="seatsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 flex-grow"></div>
+      </footer>
     </main>
   </div>
 
+  <!-- VISTA VOTAR / MI BANCA -->
   <div id="view-votar" class="view-section w-full max-w-md mx-auto p-4 flex-grow flex flex-col justify-center gap-4 hidden">
-    <div id="cardLogin" class="bg-panel border border-panelBorder rounded-2xl p-5 shadow-xl">
+    <div id="cardLogin" class="bg-panel border border-panelBorder rounded-2xl p-5 shadow-2xl">
       <div class="text-center mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-coral">Acreditación</span>
-        <h2 class="text-xl font-extrabold text-white mt-1">Ingreso de Miembro</h2>
-        <p class="text-xs text-gray-400 mt-1">Seleccioná tu banca e ingresá tu PIN individual asignado.</p>
+        <span class="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gold">Acreditación Directivo</span>
+        <h2 class="text-xl font-black text-ivory mt-1">Ingreso a Mi Banca</h2>
+        <p class="text-xs text-stone-400 mt-1">Seleccioná tu cargo e ingresá tu PIN individual asignado.</p>
       </div>
       <div class="flex flex-col gap-3">
         <div>
-          <label for="loginMemberId" class="block text-xs font-semibold text-gray-300 mb-1">Miembro Directivo</label>
-          <select id="loginMemberId" class="w-full bg-black/60 border border-panelBorder rounded-xl px-3 py-2.5 text-white font-mono text-xs focus:border-coral outline-none"></select>
+          <label for="loginMemberId" class="block text-xs font-semibold text-stone-300 mb-1">Cargo / Banca</label>
+          <select id="loginMemberId" class="w-full bg-black/65 border border-panelBorder rounded-xl px-3 py-2.5 text-ivory font-mono text-xs focus:border-gold outline-none"></select>
         </div>
         <div>
-          <label for="loginPin" class="block text-xs font-semibold text-gray-300 mb-1">PIN Individual</label>
-          <input id="loginPin" type="password" inputmode="numeric" placeholder="Ingresá tu PIN" class="w-full bg-black/60 border border-panelBorder rounded-xl px-3 py-2.5 text-white font-mono text-center tracking-widest text-sm focus:border-coral outline-none" />
+          <label for="loginPin" class="block text-xs font-semibold text-stone-300 mb-1">PIN Individual</label>
+          <input id="loginPin" type="password" inputmode="numeric" placeholder="Ingresá tu PIN" class="w-full bg-black/65 border border-panelBorder rounded-xl px-3 py-2.5 text-ivory font-mono text-center tracking-widest text-sm focus:border-gold outline-none" />
         </div>
-        <button id="btnLogin" type="button" onclick="loginUser()" class="w-full mt-2 bg-bordo hover:bg-bordoLight border border-coral/60 text-white font-extrabold py-3 rounded-xl text-sm uppercase tracking-wider transition">
-          Ingresar al Sistema
+        <button id="btnLogin" type="button" onclick="loginUser()" class="w-full mt-2 bg-bordo hover:bg-bordoDark border border-gold/60 text-ivory font-extrabold py-3 rounded-xl text-sm uppercase tracking-wider transition">
+          Ingresar al Recinto
         </button>
       </div>
     </div>
 
-    <div id="cardSession" class="hidden bg-panel border border-panelBorder rounded-2xl p-5 shadow-xl flex flex-col gap-4">
+    <div id="cardSession" class="hidden bg-panel border border-panelBorder rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
       <div class="flex items-center justify-between border-b border-panelBorder pb-3">
         <div>
-          <span class="text-[10px] uppercase text-gray-400 font-bold block">Tu Identificación</span>
-          <span id="sessionName" class="font-mono text-sm font-extrabold text-white">Miembro</span>
-          <span id="sessionRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-900/60 text-sky-300 border border-sky-500 inline-block mt-1">Acreditado</span>
+          <span class="text-[10px] uppercase text-stone-400 font-bold block">Banca Acreditada</span>
+          <span id="sessionName" class="font-mono text-sm font-extrabold text-ivory">Cargo</span>
+          <span id="sessionRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-oasis/25 text-emerald-200 border border-oasis/60 inline-block mt-1">Acreditado</span>
         </div>
-        <button type="button" onclick="logoutUser()" class="text-xs text-gray-400 hover:text-coral border border-panelBorder px-2.5 py-1.5 rounded-lg">Cerrar sesión</button>
+        <button type="button" onclick="logoutUser()" class="text-xs text-stone-400 hover:text-gold border border-panelBorder px-2.5 py-1.5 rounded-lg">Salir</button>
       </div>
 
-      <div class="bg-black/40 border border-panelBorder rounded-xl p-3 text-center">
-        <span class="text-xs text-gray-300 block mb-2">Acreditación para Quórum</span>
+      <div class="bg-black/50 border border-panelBorder rounded-xl p-3 text-center">
+        <span class="text-xs text-stone-300 block mb-2">Acreditación para Quórum</span>
         <button type="button" id="btnDarPresente" onclick="toggleAsistenciaPropia()" class="w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider border transition">
           Dar el Presente
         </button>
       </div>
 
       <div id="sectionVoting" class="flex flex-col gap-3">
-        <div class="bg-black/50 border border-panelBorder rounded-xl p-3 text-center">
-          <span class="text-[10px] uppercase tracking-widest text-coral font-bold block">Moción Actual</span>
-          <p id="votingTopicLabel" class="text-xs font-semibold text-white mt-1">-</p>
+        <div class="bg-black/60 border border-panelBorder rounded-xl p-3 text-center">
+          <span class="text-[10px] uppercase tracking-widest text-gold font-bold block">Moción en Tratamiento</span>
+          <p id="votingTopicLabel" class="text-xs font-semibold text-ivory mt-1">-</p>
         </div>
         <div id="votingStatusBanner" class="rounded-xl border p-2.5 text-center font-bold text-xs uppercase"></div>
         <div id="votingActions" class="flex flex-col gap-2.5">
-          <button type="button" onclick="emitirVoto('A')" class="btn-vote w-full py-4 rounded-xl bg-affirmative/15 hover:bg-affirmative/25 border-2 border-affirmative text-affirmative font-extrabold text-base tracking-wider uppercase">Afirmativo</button>
-          <button type="button" onclick="emitirVoto('N')" class="btn-vote w-full py-4 rounded-xl bg-negative/15 hover:bg-negative/25 border-2 border-negative text-negative font-extrabold text-base tracking-wider uppercase">Negativo</button>
-          <button type="button" onclick="emitirVoto('AB')" class="btn-vote w-full py-4 rounded-xl bg-abstention/15 hover:bg-abstention/25 border-2 border-abstention text-abstention font-extrabold text-base tracking-wider uppercase">Abstención</button>
+          <button type="button" onclick="emitirVoto('A')" class="btn-vote w-full py-4 rounded-xl bg-affirmative/15 hover:bg-affirmative/25 border-2 border-affirmative text-affirmative font-black text-base tracking-wider uppercase">Afirmativo</button>
+          <button type="button" onclick="emitirVoto('N')" class="btn-vote w-full py-4 rounded-xl bg-negative/15 hover:bg-negative/25 border-2 border-negative text-negative font-black text-base tracking-wider uppercase">Negativo</button>
+          <button type="button" onclick="emitirVoto('AB')" class="btn-vote w-full py-4 rounded-xl bg-abstention/15 hover:bg-abstention/25 border-2 border-abstention text-abstention font-black text-base tracking-wider uppercase">Abstención</button>
         </div>
         <div id="voteRecordedBox" class="hidden rounded-xl bg-emerald-950/40 border border-affirmative/50 p-2.5 text-center">
-          <span class="text-xs text-gray-300">Voto registrado:</span>
-          <strong id="voteRecordedValue" class="block font-mono text-sm uppercase text-affirmative font-extrabold mt-0.5"></strong>
+          <span class="text-xs text-stone-300">Voto registrado en acta:</span>
+          <strong id="voteRecordedValue" class="block font-mono text-sm uppercase text-affirmative font-black mt-0.5"></strong>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- VISTA ADMIN / PRESIDENCIA -->
   <div id="view-admin" class="view-section hidden w-full max-w-[1400px] mx-auto p-3 sm:p-5 flex-grow flex flex-col gap-4">
-    <div class="bg-panel border border-bordoLight/70 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+    <div class="bg-panel border border-gold/50 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 shadow-xl">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-bordo text-coral border border-coral/50">Mesa de Conducción</span>
-        <h2 class="text-sm font-extrabold text-white uppercase">Presidencia: Luciano Villarreal</h2>
+        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-bordo text-ivory border border-gold/60">Mesa de Conducción</span>
+        <h2 class="text-sm font-black text-ivory uppercase">Presidencia</h2>
       </div>
       <span class="text-xs font-mono text-affirmative">Voto doble activo en paridad</span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-6 bg-panel border border-panelBorder rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-coral">Título de la Moción / Orden del Día</h3>
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-gold">Título de la Moción / Orden del Día</h3>
         <div class="flex gap-2">
-          <input id="inputTopic" type="text" maxlength="250" class="flex-grow bg-black/60 border border-panelBorder rounded-xl px-3 py-2 text-sm text-white focus:border-coral outline-none" placeholder="Texto de la moción" />
-          <button type="button" onclick="saveTopic()" class="bg-bordo hover:bg-bordoLight text-white font-bold text-xs px-4 py-2 rounded-xl border border-coral/50">Actualizar</button>
+          <input id="inputTopic" type="text" maxlength="250" class="flex-grow bg-black/65 border border-panelBorder rounded-xl px-3 py-2 text-sm text-ivory focus:border-gold outline-none" placeholder="Texto de la moción" />
+          <button type="button" onclick="saveTopic()" class="bg-bordo hover:bg-bordoDark text-ivory font-bold text-xs px-4 py-2 rounded-xl border border-gold/50">Actualizar</button>
         </div>
-        <p class="text-[11px] text-gray-400">El texto se propaga en directo al proyector y al teléfono de todos los integrantes.</p>
+        <p class="text-[11px] text-stone-400">El texto se propaga en directo al tablero proyector y a cada banca.</p>
       </div>
 
       <div class="lg:col-span-6 bg-panel border border-panelBorder rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-lg">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-coral">Control de Fases de Sesión</h3>
-          <span id="adminFaseStatus" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-800 text-gray-300">1. EN ESPERA</span>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-gold">Control de Fases de Sesión</h3>
+          <span id="adminFaseStatus" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-stone-800 text-stone-300">1. EN ESPERA</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" onclick="setFaseState('espera')" class="py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold text-xs uppercase">1. Espera</button>
-          <button type="button" onclick="setFaseState('debate')" class="py-2.5 rounded-xl bg-sky-950 hover:bg-sky-900 border border-sky-500 text-sky-300 font-bold text-xs uppercase">2. Debate</button>
+          <button type="button" onclick="setFaseState('espera')" class="py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-xs uppercase">1. Espera</button>
+          <button type="button" onclick="setFaseState('debate')" class="py-2.5 rounded-xl bg-oasis/25 hover:bg-oasis/40 border border-oasis text-emerald-200 font-bold text-xs uppercase">2. Debate</button>
           <button type="button" onclick="setFaseState('votacion')" class="py-2.5 rounded-xl bg-affirmative/20 hover:bg-affirmative/30 border border-affirmative text-affirmative font-extrabold text-xs uppercase">3. Votación</button>
           <button type="button" onclick="setFaseState('resultado')" class="py-2.5 rounded-xl bg-negative/20 hover:bg-negative/30 border border-negative text-negative font-extrabold text-xs uppercase">4. Resultado</button>
         </div>
@@ -253,21 +281,21 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 bg-panel border border-coral text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+  <div id="toast" class="fixed bottom-5 right-5 bg-panel border border-gold text-ivory text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
     const TOTAL_SEATS = 8;
     const QUORUM_MIN = 5;
 
     const CD_MEMBERS = [
-      { id: 1, seat: "Banca 01", role: "Presidente", name: "Luciano Villarreal", isPresident: true },
-      { id: 2, seat: "Banca 02", role: "Secretaria General", name: "Florencia Salguero", isPresident: false },
-      { id: 3, seat: "Banca 03", role: "Sec. de Asuntos Estudiantiles", name: "Kiara Ibañez", isPresident: false },
-      { id: 4, seat: "Banca 04", role: "Sec. de Recreación y Cultura", name: "Guillermo Sosa", isPresident: false },
-      { id: 5, seat: "Banca 05", role: "Sec. de Ambiente", name: "Giselle Echegaray", isPresident: false },
-      { id: 6, seat: "Banca 06", role: "Sec. de Finanzas", name: "Braian Boissonnet", isPresident: false },
-      { id: 7, seat: "Banca 07", role: "Sec. de Prensa y Difusión", name: "Abigail Gómez", isPresident: false },
-      { id: 8, seat: "Banca 08", role: "Sec. de Actas", name: "Melisa Robledo", isPresident: false }
+      { id: 1, seat: "Banca 01", role: "Presidencia", loginLabel: "Luciano Villarreal", isPresident: true, isLeadership: true },
+      { id: 2, seat: "Banca 02", role: "Secretaría General", loginLabel: "Florencia Salguero", isPresident: false, isLeadership: true },
+      { id: 3, seat: "Banca 03", role: "Asuntos Estudiantiles", loginLabel: "Secretaría Vacante", isPresident: false, isLeadership: false },
+      { id: 4, seat: "Banca 04", role: "Recreación y Cultura", loginLabel: "Guillermo Sosa", isPresident: false, isLeadership: false },
+      { id: 5, seat: "Banca 05", role: "Ambiente", loginLabel: "Giselle Echegaray", isPresident: false, isLeadership: false },
+      { id: 6, seat: "Banca 06", role: "Finanzas", loginLabel: "Braian Boissonnet", isPresident: false, isLeadership: false },
+      { id: 7, seat: "Banca 07", role: "Prensa y Difusión", loginLabel: "Abigail Gómez", isPresident: false, isLeadership: false },
+      { id: 8, seat: "Banca 08", role: "Actas", loginLabel: "Melisa Robledo", isPresident: false, isLeadership: false }
     ];
 
     function buildInitialState() {
@@ -304,14 +332,24 @@
     }
 
     function acceptState(snapshot) {
-      if (!Number.isInteger(snapshot.revision) || snapshot.revision <= revision) return;
+      if (!snapshot || !snapshot.state || !Number.isInteger(snapshot.revision) || snapshot.revision <= revision) return;
       revision = snapshot.revision;
       const { seats, ...state } = snapshot.state;
       appState = {
-        ...state,
+        topic: state.topic || 'Aprobación del Orden del Día y Resoluciones Ordinarias',
+        fase: state.fase || 'espera',
         seats: CD_MEMBERS.map((member) => {
-          const found = (seats || []).find((s) => s.id === member.id) || {};
-          return { ...member, present: Boolean(found.present), vote: found.vote || 'none' };
+          const found = Array.isArray(seats) ? seats.find((s) => Number(s.id) === member.id) : null;
+          return {
+            id: member.id,
+            seat: member.seat,
+            role: member.role,
+            loginLabel: member.loginLabel,
+            isPresident: member.isPresident,
+            isLeadership: member.isLeadership,
+            present: found ? Boolean(found.present) : false,
+            vote: found && found.vote ? found.vote : 'none'
+          };
         })
       };
       renderAll();
@@ -396,7 +434,7 @@
       CD_MEMBERS.forEach((m) => {
         const opt = document.createElement('option');
         opt.value = m.id;
-        opt.textContent = `${m.seat} - ${m.name} (${m.role})`;
+        opt.textContent = `${m.seat} — ${m.role} (${m.loginLabel})`;
         select.appendChild(opt);
       });
     }
@@ -414,7 +452,7 @@
         currentUser = member;
         memberPin = pin;
         pinInput.value = '';
-        showToast(`Bienvenido/a ${member.name}`);
+        showToast(`Ingreso confirmado: ${member.role}`);
         switchRoute(member.isPresident ? 'admin' : 'votar');
       });
     };
@@ -483,13 +521,18 @@
       const fMap = { espera: '1. En Espera', debate: '2. En Debate', votacion: '3. En Votación', resultado: '4. Resultado' };
       document.getElementById('boardFasePill').textContent = fMap[appState.fase] || appState.fase;
 
-      const present = appState.seats.filter((s) => s.present).length;
-      const absent = TOTAL_SEATS - present;
-      let affirmative = appState.seats.filter((s) => s.present && s.vote === 'A').length;
-      let negative = appState.seats.filter((s) => s.present && s.vote === 'N').length;
-      let abstention = appState.seats.filter((s) => s.present && s.vote === 'AB').length;
+      const seats = appState.seats.map((s, idx) => {
+        const fallback = CD_MEMBERS[idx] || { seat: `Banca 0${idx + 1}`, role: 'Secretaría', isPresident: false, isLeadership: false };
+        return { ...fallback, ...s, role: s.role || fallback.role, seat: s.seat || fallback.seat };
+      });
 
-      const presSeat = appState.seats.find((s) => s.isPresident);
+      const present = seats.filter((s) => s.present).length;
+      const absent = TOTAL_SEATS - present;
+      let affirmative = seats.filter((s) => s.present && s.vote === 'A').length;
+      let negative = seats.filter((s) => s.present && s.vote === 'N').length;
+      let abstention = seats.filter((s) => s.present && s.vote === 'AB').length;
+
+      const presSeat = seats.find((s) => s.isPresident);
       let desempateAplicado = false;
       if (affirmative === negative && affirmative > 0 && presSeat && presSeat.present && (presSeat.vote === 'A' || presSeat.vote === 'N')) {
         if (presSeat.vote === 'A') affirmative++;
@@ -506,73 +549,89 @@
       document.getElementById('affirmativeCount').textContent = affirmative;
       document.getElementById('negativeCount').textContent = negative;
       document.getElementById('abstentionCount').textContent = abstention;
-      document.getElementById('votesCastLabel').textContent = `${votesCast} emitidos (${present} presentes)`;
-      document.getElementById('majorityReq').textContent = hasQuorum ? `${majorityNeeded} votos` : '-';
+      document.getElementById('votesCastLabel').textContent = `${votesCast} emitidos (${present} pres.)`;
+      document.getElementById('majorityReq').textContent = `Mayoría req.: ${hasQuorum ? majorityNeeded : '-'}`;
+      document.getElementById('quorumInline').textContent = `Quórum: ${present}/${QUORUM_MIN}`;
 
       const qBadge = document.getElementById('quorumBadge');
-      const qText = document.getElementById('quorumText');
       if (hasQuorum) {
-        qBadge.className = 'rounded-xl border-2 border-affirmative/80 bg-affirmative/10 py-2.5 text-center glow-green';
-        qText.className = 'font-mono text-2xl font-extrabold tracking-widest text-affirmative';
-        qText.textContent = 'HAY QUÓRUM';
+        qBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-affirmative/20 text-affirmative border border-affirmative/60';
+        qBadge.textContent = 'QUÓRUM ALCANZADO';
       } else {
-        qBadge.className = 'rounded-xl border-2 border-negative/80 bg-negative/10 py-2.5 text-center glow-red';
-        qText.className = 'font-mono text-2xl font-extrabold tracking-widest text-negative';
-        qText.textContent = 'SIN QUÓRUM';
+        qBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/35 text-negative border border-negative/60';
+        qBadge.textContent = 'SIN QUÓRUM';
       }
 
       const rText = document.getElementById('resultText');
       const rSub = document.getElementById('resultSubtext');
       if (appState.fase === 'espera') {
         rText.textContent = 'EN ESPERA';
-        rText.className = 'font-mono text-2xl font-extrabold tracking-widest text-gray-400';
-        rSub.textContent = `Acreditación: ${present}/${QUORUM_MIN} para quórum`;
+        rText.className = 'font-mono led-num text-lg sm:text-xl font-black text-stone-200 leading-none';
+        rSub.textContent = `${present}/${QUORUM_MIN} para quórum`;
       } else if (appState.fase === 'debate') {
         rText.textContent = 'EN DEBATE';
-        rText.className = 'font-mono text-2xl font-extrabold tracking-widest text-sky-400';
-        rSub.textContent = 'Tratamiento del tema en el recinto';
+        rText.className = 'font-mono led-num text-lg sm:text-xl font-black text-emerald-200 leading-none';
+        rSub.textContent = 'Tratamiento en recinto';
       } else if (appState.fase === 'votacion') {
-        rText.textContent = 'EN VOTACIÓN';
-        rText.className = 'font-mono text-2xl font-extrabold tracking-widest text-abstention';
-        rSub.textContent = `${votesCast} de ${present} votos registrados`;
+        rText.textContent = 'VOTANDO';
+        rText.className = 'font-mono led-num text-lg sm:text-xl font-black text-abstention leading-none';
+        rSub.textContent = `${votesCast}/${present} votos`;
       } else if (appState.fase === 'resultado') {
         const aprobado = desempateAplicado ? presSeat.vote === 'A' : (affirmative >= majorityNeeded && hasQuorum);
-        rSub.textContent = desempateAplicado
-          ? `Voto doble de Presidencia por desempate (${affirmative} a ${negative})`
-          : aprobado
-            ? `${affirmative} afirmativos superan la mayoría (${majorityNeeded})`
-            : (!hasQuorum ? `Sin quórum (${present}/${QUORUM_MIN})` : `No alcanzó mayoría (${majorityNeeded} votos)`);
         rText.textContent = aprobado ? 'APROBADO' : 'RECHAZADO';
-        rText.className = aprobado ? 'font-mono text-3xl font-extrabold tracking-widest text-affirmative' : 'font-mono text-3xl font-extrabold tracking-widest text-negative';
+        rText.className = aprobado
+          ? 'font-mono led-num text-lg sm:text-xl font-black text-affirmative leading-none'
+          : 'font-mono led-num text-lg sm:text-xl font-black text-negative leading-none';
+        rSub.textContent = desempateAplicado
+          ? `Desempate Presidencia (${affirmative}-${negative})`
+          : aprobado ? `${affirmative} afirmativos` : (!hasQuorum ? 'Sin quórum' : `Req.: ${majorityNeeded}`);
       }
 
       const grid = document.getElementById('seatsGrid');
       grid.innerHTML = '';
-      appState.seats.forEach((s) => {
-        let bg = 'bg-absent/60 border-gray-700 text-gray-400';
-        let statusText = 'AUSENTE';
+
+      seats.forEach((s) => {
+        let deskStyle = 'bg-[#191e21] border-stone-600/80 text-stone-400';
+        let lampStyle = 'bg-stone-600 border-stone-400/50';
+        let badgeText = 'AUSENTE';
+        let badgeStyle = 'text-stone-400';
+
         if (s.present) {
-          if (s.vote === 'A') { bg = 'bg-affirmative/20 border-affirmative text-affirmative glow-green'; statusText = 'AFIRMATIVO'; }
-          else if (s.vote === 'N') { bg = 'bg-negative/20 border-negative text-negative glow-red'; statusText = 'NEGATIVO'; }
-          else if (s.vote === 'AB') { bg = 'bg-abstention/20 border-abstention text-abstention glow-amber'; statusText = 'ABSTENCIÓN'; }
-          else { bg = 'bg-sky-950/70 border-sky-400 text-sky-300'; statusText = 'PRESENTE'; }
+          if (s.vote === 'A') {
+            deskStyle = 'bg-gradient-to-b from-[#0f4236] to-[#08241d] border-affirmative text-affirmative glow-green';
+            lampStyle = 'bg-affirmative border-white/70 shadow-[0_0_16px_#00e676]';
+            badgeText = 'AFIRMATIVO';
+            badgeStyle = 'text-affirmative';
+          } else if (s.vote === 'N') {
+            deskStyle = 'bg-gradient-to-b from-[#4c0d19] to-[#26060c] border-negative text-negative glow-red';
+            lampStyle = 'bg-negative border-white/70 shadow-[0_0_16px_#ff1744]';
+            badgeText = 'NEGATIVO';
+            badgeStyle = 'text-negative';
+          } else if (s.vote === 'AB') {
+            deskStyle = 'bg-gradient-to-b from-[#49380b] to-[#241b05] border-abstention text-abstention glow-amber';
+            lampStyle = 'bg-abstention border-white/70 shadow-[0_0_16px_#ffc400]';
+            badgeText = 'ABSTENCIÓN';
+            badgeStyle = 'text-abstention';
+          } else {
+            deskStyle = 'bg-gradient-to-b from-[#113732] to-[#0a211e] border-emerald-400/80 text-emerald-200 glow-oasis';
+            lampStyle = 'bg-emerald-300 border-white/60 shadow-[0_0_12px_#6ee7b7]';
+            badgeText = 'PRESENTE';
+            badgeStyle = 'text-emerald-200';
+          }
         }
-        const card = document.createElement('div');
-        card.className = `rounded-xl border-2 p-3 flex flex-col justify-between min-h-[110px] ${bg}`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-black/40 text-coral">${s.seat}</span>
-            <span class="text-[9px] font-mono font-bold uppercase">${s.present ? 'Presente' : 'Ausente'}</span>
+
+        const desk = document.createElement('div');
+        desk.className = `desk-${s.id} rounded-t-2xl rounded-b-lg border-2 ${s.isLeadership ? 'px-4 py-3.5 ring-1 ring-gold/80' : 'px-3 py-3'} flex flex-col items-center text-center transition-all duration-300 ${deskStyle}`;
+        desk.innerHTML = `
+          <div class="w-10 h-4 rounded-full border-2 ${lampStyle} mb-2"></div>
+          <div class="px-2.5 py-1 rounded bg-black/75 border border-gold/45 text-ivory ${s.isLeadership ? 'text-xs' : 'text-[10.5px]'} font-black uppercase tracking-wide leading-tight w-full whitespace-normal break-words">
+            ${s.role}
           </div>
-          <div>
-            <strong class="text-sm font-bold text-white block truncate">${s.name}</strong>
-            <span class="text-[10px] text-gray-300 block truncate">${s.role}</span>
-          </div>
-          <div class="pt-1 mt-1 border-t border-panelBorder/60 flex items-center justify-between">
-            <span class="text-[9px] uppercase text-gray-400">Voto</span>
-            <span class="text-[10px] font-extrabold tracking-wider uppercase">${statusText}</span>
+          <div class="mt-1.5 flex items-center justify-between w-full text-[9px] font-mono uppercase px-0.5">
+            <span class="text-gold/95 font-bold">${s.seat}</span>
+            <span class="font-extrabold ${badgeStyle}">${badgeText}</span>
           </div>`;
-        grid.appendChild(card);
+        grid.appendChild(desk);
       });
     }
 
@@ -587,8 +646,8 @@
       cardL.classList.add('hidden');
       cardS.classList.remove('hidden');
 
-      document.getElementById('sessionName').textContent = currentUser.name;
-      document.getElementById('sessionRoleBadge').textContent = `${currentUser.seat} - ${currentUser.role}`;
+      document.getElementById('sessionName').textContent = currentUser.role;
+      document.getElementById('sessionRoleBadge').textContent = `${currentUser.seat} — ${currentUser.loginLabel}`;
 
       const s = appState.seats.find((x) => x.id === currentUser.id);
       const isP = s ? s.present : false;
@@ -599,14 +658,14 @@
       btnP.textContent = isP ? 'Presente Registrado (Clic para retirar)' : 'Dar el Presente';
       btnP.className = isP
         ? 'w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider bg-affirmative/20 border-affirmative text-affirmative'
-        : 'w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider bg-bordo hover:bg-bordoLight border-coral/60 text-white';
+        : 'w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider bg-bordo hover:bg-bordoDark border-gold/60 text-ivory';
 
       document.getElementById('votingTopicLabel').textContent = appState.topic;
       const banner = document.getElementById('votingStatusBanner');
       const isOpen = appState.fase === 'votacion' && isP && (!hasV || currentUser.isPresident);
 
       if (appState.fase !== 'votacion') {
-        banner.className = 'rounded-xl border border-panelBorder bg-black/50 text-gray-400 p-2.5 text-center font-semibold text-xs uppercase';
+        banner.className = 'rounded-xl border border-panelBorder bg-black/50 text-stone-400 p-2.5 text-center font-semibold text-xs uppercase';
         banner.textContent = 'Votación cerrada por la Presidencia';
       } else if (!isP) {
         banner.className = 'rounded-xl border border-negative/50 bg-negative/10 text-negative p-2.5 text-center font-semibold text-xs uppercase';
@@ -615,7 +674,7 @@
         banner.className = 'rounded-xl border border-affirmative/50 bg-affirmative/10 text-affirmative p-2.5 text-center font-semibold text-xs uppercase';
         banner.textContent = 'Tu voto ya fue registrado';
       } else if (hasV && currentUser.isPresident) {
-        banner.className = 'rounded-xl border border-coral/60 bg-coral/15 text-coral p-2.5 text-center font-bold text-xs uppercase';
+        banner.className = 'rounded-xl border border-gold/60 bg-gold/15 text-gold p-2.5 text-center font-bold text-xs uppercase';
         banner.textContent = 'Podés cambiar tu voto para desempatar';
       } else {
         banner.className = 'rounded-xl border border-affirmative/60 bg-affirmative/10 text-affirmative p-2.5 text-center font-bold text-xs uppercase';
